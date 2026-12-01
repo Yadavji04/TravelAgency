@@ -13,14 +13,18 @@ header{
     margin: auto;
 }
 
-header nav{
+header nav {
     width: 95%;
-    height: 7%;
-    /* border: 1px solid #000; */
+    height: 70px;
     margin: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
+
+    position: fixed;
+    top: 0;
+    left: 2.5%;
+    z-index: 10000;
 }
 header nav ul{
     list-style: none;
@@ -705,3 +709,47 @@ flex-direction: column;
     }
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+header {
+    padding-top: 70px;
+}
+header nav {
+    transition: background 0.3s ease;
+}
+
+header nav.scrolled {
+    background: #000;
+    width: 100%;
+    opacity: 0.6;
+    left: 0;
+    padding: 0 2.5%;
+    box-sizing: border-box;
+}
+
+header nav.scrolled h4,
+header nav.scrolled ul li a {
+    color: #fff;
+}
+
+header nav.scrolled ul li:last-child {
+    background: #fff;
+}
+
+header nav.scrolled ul li:last-child a {
+    color: #000;
+}
+
+header nav.scrolled .bi-three-dots {
+    color: #fff;
+}
+
+.search-result-message {
+    margin: 15px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
